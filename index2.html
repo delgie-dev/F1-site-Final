@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 GRID 2025 — THE PADDOCK</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,700;1,400&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e10600;
+    --black: #0a0a0a;
+    --white: #f5f5f0;
+    --gold: #ffd700;
+    --silver: #c0c0c0;
+    --dark: #111111;
+    --mid: #1c1c1c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ---- HERO ---- */
+  #hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(225,6,0,0.04) 0px, rgba(225,6,0,0.04) 1px, transparent 1px, transparent 60px),
+      repeating-linear-gradient(0deg, rgba(225,6,0,0.04) 0px, rgba(225,6,0,0.04) 1px, transparent 1px, transparent 60px);
+    animation: gridPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes gridPulse {
+    0%,100% { opacity:0.5; }
+    50% { opacity:1; }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 18vw, 220px);
+    line-height: 0.85;
+    letter-spacing: -2px;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 0 80px rgba(225,6,0,0.5);
+    animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .hero-title span { color: var(--red); }
+
+  @keyframes heroReveal {
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(14px, 2.5vw, 22px);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-top: 12px;
+    position: relative;
+    z-index: 2;
+    animation: heroReveal 1.2s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--red);
+    font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 4px;
+    font-size: 12px;
+    animation: bounce 2s infinite;
+    z-index: 2;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .speed-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .speed-line {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(225,6,0,0.6), transparent);
+    animation: speedLine linear infinite;
+  }
+
+  @keyframes speedLine {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(200%); }
+  }
+
+  /* ---- SECTION HEADER ---- */
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 1;
+    margin-bottom: 48px;
+  }
+
+  /* ---- DRIVER GRID ---- */
+  #drivers {
+    padding: 80px 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .drivers-header {
+    margin-bottom: 64px;
+    border-left: 4px solid var(--red);
+    padding-left: 20px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .driver-card {
+    position: relative;
+    background: var(--dark);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid #222;
+    animation: cardReveal 0.6s both;
+  }
+
+  .driver-card:hover { transform: scale(1.02) translateY(-4px); z-index: 10; }
+  .driver-card:hover .card-glow { opacity: 1; }
+  .driver-card:hover .driver-nickname { letter-spacing: 6px; }
+  .driver-card:hover .card-details { transform: translateY(0); opacity: 1; }
+
+  @keyframes cardReveal {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  .card-glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .driver-image-wrap {
+    position: relative;
+    height: 320px;
+    overflow: hidden;
+    background: var(--mid);
+  }
+
+  .driver-number-bg {
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 160px;
+    line-height: 1;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+    z-index: 1;
+    user-select: none;
+  }
+
+  .driver-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: grayscale(20%);
+    z-index: 2;
+    position: relative;
+  }
+
+  .driver-card:hover .driver-img {
+    transform: scale(1.08);
+    filter: grayscale(0%);
+  }
+
+  .driver-flag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 28px;
+    z-index: 4;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+  }
+
+  .driver-num-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--red);
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    padding: 2px 10px;
+    z-index: 4;
+    letter-spacing: 1px;
+  }
+
+  .card-body {
+    padding: 20px;
+    position: relative;
+  }
+
+  .team-badge {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+    border: 1px solid;
+  }
+
+  .driver-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .driver-nickname {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    transition: letter-spacing 0.3s;
+  }
+
+  .card-details {
+    transform: translateY(10px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-family: 'Barlow Condensed', sans-serif;
+    color: var(--silver);
+  }
+
+  .detail-label {
+    color: var(--red);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    min-width: 70px;
+    margin-top: 1px;
+  }
+
+  .did-you-know {
+    margin-top: 14px;
+    padding: 12px;
+    background: rgba(225,6,0,0.08);
+    border-left: 2px solid var(--red);
+    font-size: 13px;
+    font-family: 'Barlow Condensed', sans-serif;
+    line-height: 1.5;
+    color: #ccc;
+  }
+
+  .dyk-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: var(--red);
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ---- TICKER ---- */
+  .ticker-wrap {
+    background: var(--red);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: white;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---- TEAMS SECTION ---- */
+  #teams {
+    padding: 80px 24px;
+    background: var(--dark);
+    border-top: 1px solid #222;
+  }
+
+  .teams-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+  }
+
+  .team-card {
+    padding: 28px;
+    border: 1px solid #222;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .team-card:hover { background: #1a1a1a; }
+
+  .team-name-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    margin-bottom: 4px;
+  }
+
+  .team-principal {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    color: var(--silver);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .team-principal span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .team-drivers-list {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    color: #888;
+    letter-spacing: 1px;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    text-align: center;
+    padding: 48px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #444;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  footer span { color: var(--red); }
+
+  /* ---- MODAL ---- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(8px);
+    padding: 24px;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--dark);
+    border: 1px solid #333;
+    max-width: 560px;
+    width: 100%;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.open .modal { transform: scale(1); }
+
+  .modal-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(10%);
+  }
+
+  .modal-content { padding: 28px; }
+
+  .modal-team-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    margin-bottom: 12px;
+    display: inline-block;
+    border: 1px solid;
+  }
+
+  .modal-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .modal-nickname {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+  }
+
+  .modal-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .modal-info-item {}
+  .modal-info-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .modal-info-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .modal-dyk {
+    background: rgba(225,6,0,0.08);
+    border-left: 3px solid var(--red);
+    padding: 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #ccc;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--red);
+    border: none;
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0;
+    z-index: 10;
+  }
+
+  .modal-close:hover { background: #ff1c1c; }
+
+  .no-photo {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: #333;
+    background: var(--mid);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--red); }
+
+  @media (max-width: 640px) {
+    .modal-info-grid { grid-template-columns: 1fr; }
+    .modal-img { height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="speed-lines" id="speedLines"></div>
+  <h1 class="hero-title">F<span>1</span><br>GRID</h1>
+  <p class="hero-sub">2025 Season &mdash; The Paddock</p>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker"></div>
+</div>
+
+<!-- DRIVERS -->
+<section id="drivers">
+  <div class="drivers-header">
+    <p class="section-label">Season 2025</p>
+    <h2 class="section-title">THE DRIVERS</h2>
+  </div>
+  <div class="grid" id="driverGrid"></div>
+</section>
+
+<!-- TEAMS -->
+<section id="teams">
+  <div class="teams-inner">
+    <div style="border-left:4px solid var(--red);padding-left:20px;margin-bottom:64px;">
+      <p class="section-label">Constructor</p>
+      <h2 class="section-title">THE TEAMS</h2>
+    </div>
+    <div class="teams-grid" id="teamsGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <p>LIGHTS OUT AND AWAY WE GO &mdash; <span>F1 GRID 2025</span> &mdash; EMERGING BUILDERS UNIT</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const drivers = [
+  {
+    number: 1,
+    name: "Max Verstappen",
+    nickname: "Mad Max",
+    team: "Red Bull Racing",
+    teamColor: "#3671C6",
+    flag: "🇳🇱",
+    nationality: "Dutch",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/M/MAXVER01_Max_Verstappen/maxver01.png.transform/2col/image.png",
+    dyk: "Max started karting at age 4 and became the youngest ever F1 race winner at just 18 years old at the 2016 Spanish Grand Prix. He's also the only driver to have lapped an entire field in F1 history during his dominant 2023 season — winning 19 out of 22 races!"
+  },
+  {
+    number: 63,
+    name: "George Russell",
+    nickname: "Mr. Saturday",
+    team: "Mercedes",
+    teamColor: "#00D2BE",
+    flag: "🇬🇧",
+    nationality: "British",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/G/GEORUS01_George_Russell/georus01.png.transform/2col/image.png",
+    dyk: "George earned the nickname 'Mr. Saturday' because he regularly qualified faster than his car's performance suggested. He qualified every single Williams in the top 10 at some point — a car that often finished dead last in race pace. Absolute qualifying wizard."
+  },
+  {
+    number: 44,
+    name: "Lewis Hamilton",
+    nickname: "The GOAT",
+    team: "Ferrari",
+    teamColor: "#E8002D",
+    flag: "🇬🇧",
+    nationality: "British",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/L/LEWHAM01_Lewis_Hamilton/lewham01.png.transform/2col/image.png",
+    dyk: "Lewis made history by joining Ferrari in 2025 — becoming the most decorated driver to ever join the Scuderia. He holds records for most wins (103+), most pole positions (104+), and most podiums. He's also a UN Environment Programme Champion of the Earth. The GOAT wears many crowns."
+  },
+  {
+    number: 16,
+    name: "Charles Leclerc",
+    nickname: "Il Predestinato",
+    team: "Ferrari",
+    teamColor: "#E8002D",
+    flag: "🇲🇨",
+    nationality: "Monégasque",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/C/CHALEC01_Charles_Leclerc/chalec01.png.transform/2col/image.png",
+    dyk: "Charles Leclerc won the 2024 Monaco Grand Prix — becoming the first Monégasque driver EVER to win his home race. His nickname 'Il Predestinato' (The Predestined One) was given by the Italian press when he was only 17. He also composes piano music in his free time — the dude is a full renaissance man."
+  },
+  {
+    number: 4,
+    name: "Lando Norris",
+    nickname: "Lando Snorris",
+    team: "McLaren",
+    teamColor: "#FF8000",
+    flag: "🇬🇧",
+    nationality: "British",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/L/LANNOR01_Lando_Norris/lannor01.png.transform/2col/image.png",
+    dyk: "Lando Norris is one of F1's biggest streamers — he has broadcast himself gaming on Twitch to millions of fans mid-season. He also won his first F1 race in Miami 2024 after years of near misses. Fans love his constant banter with McLaren teammate Oscar Piastri — the most meme-able duo on the grid."
+  },
+  {
+    number: 81,
+    name: "Oscar Piastri",
+    nickname: "The Ice Man Jr.",
+    team: "McLaren",
+    teamColor: "#FF8000",
+    flag: "🇦🇺",
+    nationality: "Australian",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/O/OSCPIA01_Oscar_Piastri/oscpia01.png.transform/2col/image.png",
+    dyk: "Oscar Piastri is so calm under pressure he's been compared to a robot — his deadpan interviews have spawned hundreds of memes. He was so dominant in F2 and F3 that he won BOTH championships back-to-back and still had no F1 seat… until McLaren dramatically pulled off one of the biggest contract battles in motorsport history."
+  },
+  {
+    number: 14,
+    name: "Fernando Alonso",
+    nickname: "El Plan",
+    team: "Aston Martin",
+    teamColor: "#358C75",
+    flag: "🇪🇸",
+    nationality: "Spanish",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/F/FERALO01_Fernando_Alonso/feralo01.png.transform/2col/image.png",
+    dyk: "Fernando Alonso is still racing F1 in his 40s and is faster than drivers half his age. He has won nearly EVERYTHING in motorsport — 2x F1 World Champion, Le Mans winner, Dakar Rally finisher, and Indianapolis 500 podium contender. His radio message 'I am ready for the restart, GO GO GO' is legendary. There is always a plan."
+  },
+  {
+    number: 18,
+    name: "Lance Stroll",
+    nickname: "The Billionaire Baby",
+    team: "Aston Martin",
+    teamColor: "#358C75",
+    flag: "🇨🇦",
+    nationality: "Canadian",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/L/LANSTR01_Lance_Stroll/lanstr01.png.transform/2col/image.png",
+    dyk: "Lance Stroll's father Lawrence Stroll literally bought Aston Martin F1 to give his son a competitive seat — making him possibly the most expensive junior program in motorsport history. Despite the memes, Lance has scored F1 podiums and even took a surprise pole position in Turkey 2020 in wet conditions. Not all luck."
+  },
+  {
+    number: 55,
+    name: "Carlos Sainz",
+    nickname: "Chili",
+    team: "Williams",
+    teamColor: "#37BEDD",
+    flag: "🇪🇸",
+    nationality: "Spanish",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/C/CARSAI01_Carlos_Sainz/carsai01.png.transform/2col/image.png",
+    dyk: "Carlos was shown the door by Ferrari to make way for Lewis Hamilton, then calmly went and won the Australian GP 2024 while nursing a hernia — immediately after emergency surgery. His cool response to being replaced? Sign with Williams and probably make them relevant again. Cold-blooded legend."
+  },
+  {
+    number: 23,
+    name: "Alexander Albon",
+    nickname: "Alex Albon",
+    team: "Williams",
+    teamColor: "#37BEDD",
+    flag: "🇹🇭",
+    nationality: "Thai-British",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/A/ALEALB01_Alexander_Albon/alealb01.png.transform/2col/image.png",
+    dyk: "Alex Albon was dropped by Red Bull in 2020, went to DTM to rebuild his career, and then returned to F1 with Williams — becoming one of the most impressive comeback stories on the grid. He also represented Thailand at the Olympics opening ceremony and is deeply proud of his Thai heritage."
+  },
+  {
+    number: 11,
+    name: "Sergio Pérez",
+    nickname: "Checo",
+    team: "Red Bull Racing",
+    teamColor: "#3671C6",
+    flag: "🇲🇽",
+    nationality: "Mexican",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/S/SERPER01_Sergio_Perez/serper01.png.transform/2col/image.png",
+    dyk: "Sergio 'Checo' Pérez has one of the most loyal fanbases in motorsport — Mexican fans sell out entire grandstands at the Mexican Grand Prix every year just for him. He also once drove the entire Monaco Grand Prix on severely damaged tyres that should've blown out, and finished on the podium. CHECO MAGIC is real."
+  },
+  {
+    number: 10,
+    name: "Pierre Gasly",
+    nickname: "Pierre Gasly",
+    team: "Alpine",
+    teamColor: "#0093CC",
+    flag: "🇫🇷",
+    nationality: "French",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/P/PIEGAS01_Pierre_Gasly/piegas01.png.transform/2col/image.png",
+    dyk: "Pierre Gasly was demoted from Red Bull back to AlphaTauri mid-season in 2019 — a brutal public humiliation. He responded by winning his first F1 race at Monza 2020, crying on the podium in one of the most emotional moments in recent F1 history. His journey is literally a movie script."
+  },
+  {
+    number: 31,
+    name: "Esteban Ocon",
+    nickname: "Esto",
+    team: "Haas",
+    teamColor: "#B6BABD",
+    flag: "🇫🇷",
+    nationality: "French",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/E/ESTOCO01_Esteban_Ocon/estoco01.png.transform/2col/image.png",
+    dyk: "Esteban Ocon's family literally lived in a caravan to fund his karting career. His parents sold everything to keep him racing. He went on to win the Hungarian GP in 2021 — a fairytale ending to one of F1's most heartwarming backstories. From a caravan to the podium. Unreal."
+  },
+  {
+    number: 27,
+    name: "Nico Hülkenberg",
+    nickname: "The Hulk",
+    team: "Sauber",
+    teamColor: "#52E252",
+    flag: "🇩🇪",
+    nationality: "German",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/N/NICHUL01_Nico_Hulkenberg/nichul01.png.transform/2col/image.png",
+    dyk: "Nico Hülkenberg holds a completely unwanted record: the most F1 starts WITHOUT a podium — and he just keeps going! Despite this, he's widely considered one of the most talented drivers on the grid who never had the right car. He also quit F1, then came back as a substitute on zero notice and outqualified his permanent teammates."
+  },
+  {
+    number: 20,
+    name: "Kevin Magnussen",
+    nickname: "K-Mag",
+    team: "Haas",
+    teamColor: "#B6BABD",
+    flag: "🇩🇰",
+    nationality: "Danish",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/K/KEVMAG01_Kevin_Magnussen/kevmag01.png.transform/2col/image.png",
+    dyk: "Kevin Magnussen scored a podium on his F1 debut in 2014, then had his career stall, left F1, came back — and took a shock pole position at the 2022 Brazilian GP from the back of the grid. His dad Jan was also an F1 driver, making them one of the few father-son F1 duos ever."
+  },
+  {
+    number: 43,
+    name: "Franco Colapinto",
+    nickname: "The Argentine Rocket",
+    team: "Alpine",
+    teamColor: "#0093CC",
+    flag: "🇦🇷",
+    nationality: "Argentine",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/F/FRACOL01_Franco_Colapinto/fracol01.png.transform/2col/image.png",
+    dyk: "Franco Colapinto burst onto the F1 scene mid-2024 with Williams and immediately set the Argentine fanbase on fire — ticket prices for his home races went through the roof overnight. He crashed more barriers than most but drove with a fearless aggression that had fans SCREAMING. Argentina had not had an F1 driver since 1999."
+  },
+  {
+    number: 87,
+    name: "Oliver Bearman",
+    nickname: "Ollie Bear",
+    team: "Haas",
+    teamColor: "#B6BABD",
+    flag: "🇬🇧",
+    nationality: "British",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/O/OLIBEA01_Oliver_Bearman/olibea01.png.transform/2col/image.png",
+    dyk: "Ollie Bearman made his surprise F1 debut for Ferrari in Saudi Arabia 2024 replacing an ill Carlos Sainz — with ZERO practice laps. He finished 7th in his first ever F1 race, against drivers who had been doing it for years. The kid didn't even break a sweat. Ice in his veins at just 18 years old."
+  },
+  {
+    number: 5,
+    name: "Gabriel Bortoleto",
+    nickname: "The Brazilian Storm",
+    team: "Sauber",
+    teamColor: "#52E252",
+    flag: "🇧🇷",
+    nationality: "Brazilian",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/G/GABBOR01_Gabriel_Bortoleto/gabbor01.png.transform/2col/image.png",
+    dyk: "Gabriel Bortoleto won the F2 championship in his rookie season — an incredibly rare feat. He's managed by Fernando Alonso's management company, and Alonso personally vouched for his talent. Brazil has been waiting for a true F1 star since Rubens Barrichello, and fans believe Bortoleto is the chosen one."
+  },
+  {
+    number: 22,
+    name: "Yuki Tsunoda",
+    nickname: "Yuki Thunderbolt",
+    team: "RB",
+    teamColor: "#6692FF",
+    flag: "🇯🇵",
+    nationality: "Japanese",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/Y/YUKTSU01_Yuki_Tsunoda/yuktsu01.png.transform/2col/image.png",
+    dyk: "Yuki Tsunoda is famous for his explosive radio messages — he once told his engineer 'I AM BALLERINA' after an incident, sending the internet into orbit. Red Bull moved him to Italy to be closer to the factory to 'calm him down'. It mostly worked. Japan absolutely loves him and his merchandise sells out globally."
+  },
+  {
+    number: 30,
+    name: "Liam Lawson",
+    nickname: "The Kiwi Warrior",
+    team: "RB",
+    teamColor: "#6692FF",
+    flag: "🇳🇿",
+    nationality: "New Zealander",
+    photo: "https://www.formula1.com/content/dam/fom-website/drivers/L/LIALEW01_Liam_Lawson/lialew01.png.transform/2col/image.png",
+    dyk: "Liam Lawson replaced an injured Daniel Ricciardo in 2023 and impressed so much that Red Bull kept him on the radar permanently. He's the first New Zealander to race in F1 since Brendon Hartley in 2019, and Kiwis have adopted him as a national hero. He once raced NASCAR just for fun in the off-season."
+  }
+];
+
+const teams = [
+  { name: "Red Bull Racing", color: "#3671C6", principal: "Christian Horner", drivers: ["Max Verstappen", "Sergio Pérez"] },
+  { name: "Ferrari", color: "#E8002D", principal: "Frédéric Vasseur", drivers: ["Charles Leclerc", "Lewis Hamilton"] },
+  { name: "McLaren", color: "#FF8000", principal: "Andrea Stella", drivers: ["Lando Norris", "Oscar Piastri"] },
+  { name: "Mercedes", color: "#00D2BE", principal: "Toto Wolff", drivers: ["George Russell", "Kimi Antonelli"] },
+  { name: "Aston Martin", color: "#358C75", principal: "Mike Krack", drivers: ["Fernando Alonso", "Lance Stroll"] },
+  { name: "Alpine", color: "#0093CC", principal: "Oliver Oakes", drivers: ["Pierre Gasly", "Franco Colapinto"] },
+  { name: "Williams", color: "#37BEDD", principal: "James Vowles", drivers: ["Carlos Sainz", "Alexander Albon"] },
+  { name: "RB", color: "#6692FF", principal: "Laurent Mekies", drivers: ["Yuki Tsunoda", "Liam Lawson"] },
+  { name: "Haas", color: "#B6BABD", principal: "Ayao Komatsu", drivers: ["Kevin Magnussen", "Oliver Bearman / Esteban Ocon"] },
+  { name: "Sauber", color: "#52E252", principal: "Mattia Binotto", drivers: ["Nico Hülkenberg", "Gabriel Bortoleto"] }
+];
+
+// Generate speed lines
+const sl = document.getElementById('speedLines');
+for(let i=0;i<12;i++){
+  const line = document.createElement('div');
+  line.className = 'speed-line';
+  const top = 10 + Math.random()*80;
+  const dur = 2 + Math.random()*4;
+  const w = 200 + Math.random()*400;
+  const delay = -Math.random()*6;
+  line.style.cssText = `top:${top}%;width:${w}px;animation-duration:${dur}s;animation-delay:${delay}s;opacity:${0.3+Math.random()*0.4}`;
+  sl.appendChild(line);
+}
+
+// Ticker
+const tickerNames = drivers.map(d => `${d.flag} ${d.name.toUpperCase()} — #${d.number} — ${d.team.toUpperCase()}`).join('  ·  ');
+const t = document.getElementById('ticker');
+t.textContent = tickerNames + '  ·  ' + tickerNames;
+
+// Render cards
+const grid = document.getElementById('driverGrid');
+drivers.forEach((d, i) => {
+  const card = document.createElement('div');
+  card.className = 'driver-card';
+  card.style.animationDelay = `${i * 0.05}s`;
+  card.innerHTML = `
+    <div class="card-glow" style="background:radial-gradient(ellipse at 50% 0%, ${d.teamColor}22, transparent 70%)"></div>
+    <div class="driver-image-wrap">
+      <div class="driver-number-bg">${d.number}</div>
+      <img class="driver-img" src="${d.photo}" alt="${d.name}" onerror="this.parentElement.innerHTML='<div class=\\'no-photo\\'>${d.number}</div>'">
+      <span class="driver-flag">${d.flag}</span>
+      <span class="driver-num-badge" style="background:${d.teamColor}">#${d.number}</span>
+    </div>
+    <div class="card-body">
+      <div class="team-badge" style="color:${d.teamColor};border-color:${d.teamColor}44">${d.team}</div>
+      <div class="driver-name">${d.name}</div>
+      <div class="driver-nickname">"${d.nickname}"</div>
+      <div class="card-details">
+        <div class="detail-row">
+          <span class="detail-label">Nationality</span>
+          <span>${d.nationality}</span>
+        </div>
+        <div class="did-you-know">
+          <span class="dyk-label">⚡ Did You Know?</span>
+          ${d.dyk.substring(0,120)}…
+        </div>
+      </div>
+    </div>
+  `;
+  card.onclick = () => openModal(d);
+  grid.appendChild(card);
+});
+
+// Render teams
+const tg = document.getElementById('teamsGrid');
+teams.forEach(t => {
+  const card = document.createElement('div');
+  card.className = 'team-card';
+  card.style.setProperty('--tc', t.color);
+  card.innerHTML = `
+    <div style="position:absolute;top:0;left:0;right:0;height:3px;background:${t.color}"></div>
+    <div class="team-name-big" style="color:${t.color}">${t.name}</div>
+    <div class="team-principal">TEAM PRINCIPAL: <span>${t.principal}</span></div>
+    <div class="team-drivers-list">DRIVERS: ${t.drivers.join(' · ')}</div>
+  `;
+  tg.appendChild(card);
+});
+
+// Modal
+function openModal(d) {
+  const m = document.getElementById('modalContent');
+  m.innerHTML = `
+    <img class="modal-img" src="${d.photo}" alt="${d.name}" onerror="this.outerHTML='<div style=\\'height:300px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-family:Bebas Neue,sans-serif;font-size:120px;color:#222\\'>${d.number}</div>'">
+    <div class="modal-content">
+      <div class="modal-team-badge" style="color:${d.teamColor};border-color:${d.teamColor}">${d.team}</div>
+      <div class="modal-name">${d.name} ${d.flag}</div>
+      <div class="modal-nickname">"${d.nickname}"</div>
+      <div class="modal-info-grid">
+        <div class="modal-info-item">
+          <div class="modal-info-label">Car Number</div>
+          <div class="modal-info-val" style="color:${d.teamColor}">#${d.number}</div>
+        </div>
+        <div class="modal-info-item">
+          <div class="modal-info-label">Nationality</div>
+          <div class="modal-info-val">${d.nationality}</div>
+        </div>
+        <div class="modal-info-item">
+          <div class="modal-info-label">Team</div>
+          <div class="modal-info-val">${d.team}</div>
+        </div>
+        <div class="modal-info-item">
+          <div class="modal-info-label">Fan Name</div>
+          <div class="modal-info-val" style="color:var(--gold)">${d.nickname}</div>
+        </div>
+      </div>
+      <div class="modal-dyk">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--red);margin-bottom:8px;letter-spacing:2px">⚡ DID YOU KNOW?</div>
+        ${d.dyk}
+      </div>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+document.getElementById('modal').addEventListener('click', function(e) {
+  if(e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
